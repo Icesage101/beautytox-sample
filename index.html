@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beautytox Medical Aesthetics | King Street West, Toronto</title>
+<meta name="description" content="Beautytox Medical Aesthetics on King Street West, Toronto. Browse the treatment board and send a booking enquiry by email. Nurse led care, consultation first.">
+<meta property="og:title" content="Beautytox Medical Aesthetics | King Street West, Toronto">
+<meta property="og:description" content="The treatment board: every treatment at a glance, and booking that stays on this page. Send a booking enquiry by email.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=1200&q=80&auto=format&fit=crop">
+<meta name="theme-color" content="#232028">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23D96C7E'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' fill='%23fff' text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<style>
+:root{
+  --ground:#EDEAF1;
+  --ground-2:#E4DFE9;
+  --ink:#232028;
+  --ink-soft:#4A4552;
+  --muted:#7A7484;
+  --card:#FFFFFF;
+  --rose:#D96C7E;
+  --rose-deep:#B94E63;
+  --rose-soft:#F6E3E7;
+  --lilac:#CFC6DE;
+  --line:rgba(35,32,40,.12);
+  --radius-lg:28px;
+  --radius-md:20px;
+  --radius-sm:14px;
+  --shadow-1:0 1px 2px rgba(35,32,40,.06),0 4px 16px rgba(35,32,40,.06);
+  --shadow-2:0 2px 6px rgba(35,32,40,.08),0 16px 40px rgba(35,32,40,.12);
+  --shadow-3:0 4px 12px rgba(35,32,40,.10),0 28px 64px rgba(35,32,40,.16);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--ground);
+  color:var(--ink);
+  font-family:"Inter",system-ui,-apple-system,sans-serif;
+  font-size:16px;line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+img{display:block;max-width:100%}
+a{color:inherit}
+::selection{background:var(--rose);color:#fff}
+
+/* ---------- sticky nav ---------- */
+.nav{
+  position:sticky;top:0;z-index:60;
+  background:rgba(237,234,241,.86);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.nav-inner{
+  max-width:1240px;margin:0 auto;padding:14px 24px;
+  display:flex;align-items:center;gap:20px;
+}
+.wordmark{
+  font-family:"Fraunces",Georgia,serif;font-weight:700;font-size:22px;
+  letter-spacing:.02em;text-decoration:none;white-space:nowrap;
+}
+.wordmark em{font-style:italic;font-weight:500;color:var(--rose-deep)}
+.nav-links{display:flex;gap:4px;margin-left:auto;list-style:none}
+.nav-links a{
+  text-decoration:none;font-size:14px;font-weight:500;color:var(--ink-soft);
+  padding:8px 12px;border-radius:999px;transition:background-color 150ms ease-out,color 150ms ease-out;
+}
+@media (hover:hover){.nav-links a:hover{background:rgba(35,32,40,.06);color:var(--ink)}}
+.nav-cta{
+  background:var(--ink);color:#fff;border:none;cursor:pointer;
+  font:600 14px "Inter",sans-serif;padding:11px 18px;border-radius:999px;
+  text-decoration:none;white-space:nowrap;
+  transition:transform 150ms ease-out,background-color 150ms ease-out,box-shadow 150ms ease-out;
+  box-shadow:0 1px 2px rgba(35,32,40,.12);
+}
+@media (hover:hover){.nav-cta:hover{background:var(--rose-deep)}}
+.nav-cta:not(:disabled):active{transform:scale(.96)}
+.nav-toggle{
+  display:none;margin-left:auto;background:var(--card);border:1px solid var(--line);
+  width:44px;height:44px;border-radius:12px;cursor:pointer;align-items:center;justify-content:center;
+}
+.nav-toggle svg{width:20px;height:20px;stroke:var(--ink);stroke-width:2;fill:none;stroke-linecap:round}
+
+/* ---------- bento grid ---------- */
+.page{max-width:1240px;margin:0 auto;padding:28px 24px 0}
+.bento{
+  display:grid;gap:16px;
+  grid-template-columns:repeat(12,1fr);
+}
+.tile{
+  background:var(--card);border:1px solid transparent;border-radius:var(--radius-lg);
+  box-shadow:var(--shadow-1);padding:28px;position:relative;overflow:hidden;
+}
+.tile-dark{background:var(--ink);color:#F4F1F6;box-shadow:var(--shadow-2)}
+.tile-rose{background:var(--rose);color:#fff;box-shadow:var(--shadow-2)}
+.eyebrow{
+  font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--rose-deep);margin-bottom:12px;
+}
+.tile-dark .eyebrow,.tile-rose .eyebrow{color:#F6C9D1}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;font-weight:600;line-height:1.08}
+h1{font-size:clamp(40px,5.2vw,64px);letter-spacing:-.01em}
+h1 em{font-style:italic;font-weight:500;color:var(--rose-deep)}
+h2{font-size:clamp(26px,3vw,34px)}
+h3{font-size:20px}
+.lede{font-size:17px;color:var(--ink-soft);max-width:46ch;margin-top:14px}
+.tile-dark .lede{color:#CFC9D6}
+.tile-rose .lede{color:rgba(255,255,255,.92)}
+
+/* brand tile */
+.tile-brand{grid-column:span 7;grid-row:span 2;display:flex;flex-direction:column;justify-content:space-between;min-height:480px}
+.brand-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.brand-chip{
+  font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  background:var(--rose-soft);color:var(--rose-deep);
+  padding:8px 14px;border-radius:999px;white-space:nowrap;
+}
+.brand-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  font:600 15px "Inter",sans-serif;text-decoration:none;cursor:pointer;border:none;
+  padding:14px 22px;border-radius:999px;position:relative;overflow:hidden;
+  transition:transform 150ms ease-out,background-color 150ms ease-out,color 150ms ease-out,box-shadow 150ms ease-out;
+}
+.btn:not(:disabled):active{transform:scale(.96)}
+.btn-rose{background:var(--rose);color:#fff;box-shadow:0 4px 16px rgba(217,108,126,.4)}
+@media (hover:hover){.btn-rose:hover{background:var(--rose-deep)}}
+.btn-rose::after{
+  content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);
+  transform:skewX(-20deg);transition:left 600ms ease-out;
+}
+@media (hover:hover){.btn-rose:hover::after{left:130%}}
+.btn-ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+@media (hover:hover){.btn-ghost:hover{background:var(--ink);color:#fff}}
+.btn-light{background:#fff;color:var(--ink)}
+@media (hover:hover){.btn-light:hover{background:var(--rose-soft)}}
+.brand-meta{
+  display:flex;gap:24px;flex-wrap:wrap;margin-top:32px;padding-top:20px;
+  border-top:1px solid var(--line);font-size:14px;color:var(--ink-soft);
+}
+.brand-meta strong{display:block;color:var(--ink);font-size:15px}
+.tile-dark .brand-meta{border-top-color:rgba(255,255,255,.16)}
+.tile-dark .brand-meta strong{color:#fff}
+
+/* photo tile: looping crossfade */
+.tile-photo{grid-column:span 5;grid-row:span 2;padding:0;min-height:480px}
+.tile-photo .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1200ms ease-out;outline:1px solid rgba(0,0,0,.1);outline-offset:-1px}
+.tile-photo .ph.on{opacity:1}
+.tile-photo .ph{animation:photopan 18s ease-in-out infinite alternate}
+@keyframes photopan{from{transform:scale(1)}to{transform:scale(1.08)}}
+.photo-badge{
+  position:absolute;left:18px;bottom:18px;z-index:3;
+  background:rgba(255,255,255,.94);border-radius:16px;padding:14px 18px;
+  box-shadow:var(--shadow-2);animation:floaty 5s ease-in-out infinite;
+  max-width:calc(100% - 36px);
+}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.photo-badge strong{font-family:"Fraunces",Georgia,serif;font-size:17px;display:block}
+.photo-badge span{font-size:13px;color:var(--ink-soft)}
+.photo-dots{position:absolute;right:18px;top:18px;z-index:3;display:flex;gap:6px}
+.photo-dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.55);transition:background-color 300ms ease-out,transform 300ms ease-out}
+.photo-dots i.on{background:#fff;transform:scale(1.3)}
+
+/* stats strip */
+.tile-stats{grid-column:span 12;padding:22px 28px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.stat b{font-family:"Fraunces",Georgia,serif;font-size:40px;font-weight:600;display:block;line-height:1;color:var(--ink)}
+.stat b i{font-style:normal;color:var(--rose-deep)}
+.stat span{font-size:13px;color:var(--muted);display:block;margin-top:6px}
+
+/* marquee */
+.marquee{
+  grid-column:span 12;background:var(--ink);color:#F4F1F6;border-radius:999px;
+  overflow:hidden;padding:14px 0;box-shadow:var(--shadow-1);
+}
+.marquee-track{display:flex;gap:0;width:max-content;animation:marquee 30s linear infinite}
+.marquee-track span{
+  font-family:"Fraunces",Georgia,serif;font-size:17px;font-style:italic;
+  padding:0 18px;white-space:nowrap;
+}
+.marquee-track span::after{content:"\2022";color:var(--rose);margin-left:36px;font-style:normal}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* section heads */
+.section-head{grid-column:span 12;display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding:16px 4px 0;flex-wrap:wrap}
+.section-head p{color:var(--ink-soft);max-width:52ch;font-size:15px}
+
+/* filter tabs */
+.filters{grid-column:span 12;display:flex;gap:8px;flex-wrap:wrap;padding:0 4px}
+.filter-btn{
+  font:600 14px "Inter",sans-serif;padding:11px 18px;border-radius:999px;cursor:pointer;
+  background:var(--card);border:1px solid var(--line);color:var(--ink-soft);
+  transition:background-color 150ms ease-out,color 150ms ease-out,border-color 150ms ease-out,transform 150ms ease-out;
+}
+.filter-btn:not(:disabled):active{transform:scale(.96)}
+@media (hover:hover){.filter-btn:hover{border-color:var(--ink);color:var(--ink)}}
+.filter-btn[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+/* treatment tiles */
+.treat-grid{grid-column:span 12;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.treat{
+  background:var(--card);border:1px solid transparent;border-radius:var(--radius-md);
+  box-shadow:var(--shadow-1);padding:22px;display:flex;flex-direction:column;min-height:230px;
+  transition:transform 250ms ease-out,box-shadow 250ms ease-out;
+}
+@media (hover:hover){
+  .treat:hover{transform:translateY(-4px);box-shadow:var(--shadow-2)}
+}
+.treat.hide{display:none}
+.treat-tag{
+  font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--rose-deep);margin-bottom:10px;
+}
+.treat h3{margin-bottom:8px}
+.treat p{font-size:14px;color:var(--ink-soft);flex:1}
+.treat-price{font-size:13px;font-weight:600;color:var(--ink);margin:14px 0 12px}
+.treat-book{
+  font:600 14px "Inter",sans-serif;color:var(--rose-deep);background:none;border:none;
+  cursor:pointer;text-align:left;padding:0;display:inline-flex;align-items:center;gap:6px;
+  transition:transform 150ms ease-out;
+}
+.treat-book:not(:disabled):active{transform:scale(.96)}
+.treat-book .arrow{transition:transform 200ms ease-out}
+@media (hover:hover){.treat-book:hover .arrow{transform:translateX(4px)}}
+.treat-wide{grid-column:span 2;background:var(--rose-soft);box-shadow:none;border:1px dashed rgba(185,78,99,.4)}
+.treat-wide h3{color:var(--rose-deep)}
+
+/* method + faq row */
+.tile-method{grid-column:span 5}
+.tile-faq{grid-column:span 7}
+.steps{list-style:none;margin-top:20px;display:flex;flex-direction:column;gap:0}
+.steps li{display:flex;gap:18px;padding:18px 0;border-top:1px solid var(--line)}
+.steps li:first-child{border-top:none;padding-top:4px}
+.steps .num{
+  font-family:"Fraunces",Georgia,serif;font-size:26px;font-weight:600;color:var(--rose-deep);
+  flex:0 0 44px;
+}
+.steps strong{display:block;font-size:16px;margin-bottom:4px}
+.steps p{font-size:14px;color:var(--ink-soft)}
+.faq-list{margin-top:8px}
+.faq-item{border-top:1px solid var(--line)}
+.faq-item:first-child{border-top:none}
+.faq-q{
+  width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;
+  background:none;border:none;cursor:pointer;text-align:left;
+  font:600 16px "Inter",sans-serif;color:var(--ink);padding:18px 2px;
+}
+.faq-q .plus{font-size:22px;font-weight:400;color:var(--rose-deep);transition:transform 300ms cubic-bezier(.2,0,0,1);flex:0 0 auto}
+.faq-item.open .plus{transform:rotate(45deg)}
+.faq-a{
+  display:grid;grid-template-rows:0fr;transition:grid-template-rows 300ms cubic-bezier(.2,0,0,1);
+}
+.faq-item.open .faq-a{grid-template-rows:1fr}
+.faq-a-inner{overflow:hidden}
+.faq-a p{font-size:15px;color:var(--ink-soft);padding:0 2px 18px;max-width:56ch}
+
+/* booking tile */
+.tile-book{grid-column:span 7;background:var(--ink);color:#F4F1F6}
+.tile-book .lede{color:#CFC9D6}
+.book-form{margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field.full{grid-column:span 2}
+.field label{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#B9B2C2}
+.field input,.field select{
+  font:500 15px "Inter",sans-serif;color:var(--ink);
+  background:#fff;border:1px solid transparent;border-radius:12px;
+  padding:13px 14px;width:100%;outline:none;
+  transition:border-color 150ms ease-out,box-shadow 150ms ease-out;
+}
+.field input:focus,.field select:focus{border-color:var(--rose);box-shadow:0 0 0 3px rgba(217,108,126,.35)}
+.field input::placeholder{color:#9A93A6}
+.book-note{grid-column:span 2;font-size:13px;color:#B9B2C2}
+.book-confirm{
+  grid-column:span 2;display:none;background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:20px;
+}
+.book-confirm.show{display:block}
+.book-confirm strong{font-family:"Fraunces",Georgia,serif;font-size:20px;display:block;margin-bottom:6px}
+.book-confirm .ref{
+  font-family:"Fraunces",Georgia,serif;font-size:26px;color:#F6C9D1;letter-spacing:.04em;
+  display:block;margin:8px 0;
+}
+.book-confirm p{font-size:14px;color:#CFC9D6}
+.book-confirm .btn{margin-top:14px}
+
+/* visit tile */
+.tile-visit{grid-column:span 5;display:flex;flex-direction:column}
+.visit-rows{margin-top:18px;display:flex;flex-direction:column}
+.visit-row{display:flex;gap:14px;padding:14px 0;border-top:1px solid var(--line);font-size:15px}
+.visit-row:first-child{border-top:none}
+.visit-row .k{flex:0 0 96px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+.visit-row a{color:var(--rose-deep);font-weight:600;text-decoration:none}
+@media (hover:hover){.visit-row a:hover{text-decoration:underline}}
+.visit-note{margin-top:auto;padding-top:18px;font-size:13px;color:var(--muted)}
+
+/* footer */
+footer{max-width:1240px;margin:0 auto;padding:40px 24px 56px}
+.foot-inner{
+  border-top:1px solid var(--line);padding-top:24px;
+  display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  font-size:13px;color:var(--muted);
+}
+.foot-inner a{color:var(--ink-soft);text-decoration:none}
+@media (hover:hover){.foot-inner a:hover{text-decoration:underline}}
+
+/* floating contact button */
+.float-contact{
+  position:fixed;right:20px;bottom:20px;z-index:70;
+  display:inline-flex;align-items:center;gap:10px;
+  background:var(--rose);color:#fff;text-decoration:none;
+  font:600 15px "Inter",sans-serif;padding:15px 20px;border-radius:999px;
+  box-shadow:0 8px 28px rgba(217,108,126,.5);
+  transition:transform 150ms ease-out,background-color 150ms ease-out;
+}
+@media (hover:hover){.float-contact:hover{background:var(--rose-deep)}}
+.float-contact:not(:disabled):active{transform:scale(.96)}
+.float-contact svg{width:18px;height:18px;stroke:#fff;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+
+/* scroll reveal (initial states set in JS only) */
+.reveal{will-change:transform,opacity}
+
+/* ---------- responsive ---------- */
+@media (max-width:1020px){
+  .tile-brand,.tile-photo{grid-column:span 12;grid-row:auto}
+  .tile-brand{min-height:0}
+  .tile-photo{min-height:380px}
+  .treat-grid{grid-template-columns:repeat(2,1fr)}
+  .tile-method,.tile-faq,.tile-book,.tile-visit{grid-column:span 12}
+  .tile-stats{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:680px){
+  .page{padding:20px 16px 0}
+  .nav-links{
+    display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;
+    background:var(--ground);padding:12px 16px 16px;border-bottom:1px solid var(--line);
+  }
+  .nav-links.open{display:flex}
+  .nav-toggle{display:inline-flex}
+  .nav-cta{display:none}
+  .tile{padding:22px}
+  .treat-grid{grid-template-columns:1fr}
+  .treat-wide{grid-column:span 1}
+  .book-form{grid-template-columns:1fr}
+  .field.full{grid-column:span 1}
+  .book-note,.book-confirm{grid-column:span 1}
+  .float-contact span{display:none}
+  .float-contact{padding:15px}
+  .stat b{font-size:32px}
+}
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+  .tile-photo .ph{animation:none}
+  .marquee-track{animation:none}
+  .photo-badge{animation:none}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="wordmark" href="#top">Beauty<em>tox</em></a>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+      <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#board">The board</a></li>
+      <li><a href="#visit">How a visit works</a></li>
+      <li><a href="#faq">Questions</a></li>
+      <li><a href="#find">Find us</a></li>
+    </ul>
+    <a class="nav-cta" href="#book">Book an enquiry</a>
+  </div>
+</header>
+
+<main class="page" id="top">
+  <div class="bento">
+
+    <!-- Brand block -->
+    <section class="tile tile-brand reveal" aria-label="About Beautytox">
+      <div>
+        <div class="brand-top">
+          <p class="eyebrow">Medical Aesthetics &middot; King Street West</p>
+          <span class="brand-chip">Consultation first</span>
+        </div>
+        <h1>The treatment board.<br><em>Every option,<br>one glance.</em></h1>
+        <p class="lede">Beautytox is a medical aesthetics clinic on King Street West in Toronto, led by Nurse Sharda, RPN. No third party booking page, no leaving this site to ask a question. Pick a treatment on the board below and send your enquiry straight to the clinic.</p>
+        <div class="brand-actions">
+          <a class="btn btn-rose" href="#board">See the board</a>
+          <a class="btn btn-ghost" href="#book">Book an enquiry</a>
+        </div>
+      </div>
+      <div class="brand-meta">
+        <div><strong>King Street West</strong>Toronto, Ontario</div>
+        <div><strong>Nurse Sharda, RPN</strong>Your clinician</div>
+        <div><strong>By email</strong>Replies from the clinic</div>
+      </div>
+    </section>
+
+    <!-- Photo block: looping crossfade -->
+    <section class="tile tile-photo reveal" aria-label="Inside the clinic">
+      <img class="ph on" src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=1200&q=80&auto=format&fit=crop" alt="A calm facial treatment in progress" data-ph>
+      <img class="ph" src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=1200&q=80&auto=format&fit=crop" alt="A quiet spa treatment room" data-ph loading="lazy">
+      <img class="ph" src="https://images.unsplash.com/photo-1600334129128-685c5582fd35?w=1200&q=80&auto=format&fit=crop" alt="A relaxing treatment on a treatment bed" data-ph loading="lazy">
+      <div class="photo-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+      <div class="photo-badge">
+        <strong>Book from this page</strong>
+        <span>Your enquiry goes to bebeautiful@beautytox.ca</span>
+      </div>
+    </section>
+
+    <!-- Stats strip -->
+    <section class="tile tile-stats reveal" aria-label="At a glance">
+      <div class="stat"><b><span class="count" data-count="7">0</span><i> treatments</i></b><span>On the board, grouped by type</span></div>
+      <div class="stat"><b><span class="count" data-count="3">0</span><i> steps</i></b><span>From first message to appointment</span></div>
+      <div class="stat"><b><span class="count" data-count="1">0</span><i> clinic</i></b><span>On King Street West, Toronto</span></div>
+      <div class="stat"><b><span class="count" data-count="2">0</span><i> ways in</i></b><span>Email or Instagram DM</span></div>
+    </section>
+
+    <!-- Marquee -->
+    <div class="marquee reveal" aria-hidden="true">
+      <div class="marquee-track" id="marqueeTrack">
+        <span>Wrinkle Relaxers</span><span>Dermal Fillers</span><span>Lip Filler</span><span>Microneedling</span><span>Laser Hair Removal</span><span>Facials</span><span>Chemical Peels</span>
+      </div>
+    </div>
+
+    <!-- Board head -->
+    <div class="section-head reveal" id="board">
+      <div>
+        <p class="eyebrow">The treatment board</p>
+        <h2>Pick a tile. Ask the price.</h2>
+      </div>
+      <p>Every treatment lists its price as "Confirm price on booking" because your price is confirmed with the clinic when you enquire, not guessed on a page.</p>
+    </div>
+
+    <!-- Filter tabs -->
+    <div class="filters reveal" role="group" aria-label="Filter treatments">
+      <button class="filter-btn" data-filter="all" aria-pressed="true">All treatments</button>
+      <button class="filter-btn" data-filter="injectables" aria-pressed="false">Injectables</button>
+      <button class="filter-btn" data-filter="skin" aria-pressed="false">Skin</button>
+      <button class="filter-btn" data-filter="laser" aria-pressed="false">Laser</button>
+    </div>
+
+    <!-- Treatment tiles -->
+    <div class="treat-grid reveal" id="treatGrid">
+      <article class="treat" data-cat="injectables">
+        <p class="treat-tag">Injectables</p>
+        <h3>Wrinkle Relaxers</h3>
+        <p>Botox and Dysport appointments, planned with Nurse Sharda at a consultation first.</p>
+        <p class="treat-price">Confirm price on booking</p>
+        <button class="treat-book" data-treatment="Wrinkle Relaxers (Botox / Dysport)">Book this <span class="arrow">&rarr;</span></button>
+      </article>
+      <article class="treat" data-cat="injectables">
+        <p class="treat-tag">Injectables</p>
+        <h3>Dermal Fillers</h3>
+        <p>Filler appointments that start with a consultation about the areas you want to discuss.</p>
+        <p class="treat-price">Confirm price on booking</p>
+        <button class="treat-book" data-treatment="Dermal Fillers">Book this <span class="arrow">&rarr;</span></button>
+      </article>
+      <article class="treat" data-cat="injectables">
+        <p class="treat-tag">Injectables</p>
+        <h3>Lip Filler</h3>
+        <p>A consultation first, then a planned appointment if it suits you.</p>
+        <p class="treat-price">Confirm price on booking</p>
+        <button class="treat-book" data-treatment="Lip Filler">Book this <span class="arrow">&rarr;</span></button>
+      </article>
+      <article class="treat" data-cat="skin">
+        <p class="treat-tag">Skin</p>
+        <h3>Microneedling</h3>
+        <p>A skin treatment appointment, booked after a consultation about your skin.</p>
+        <p class="treat-price">Confirm price on booking</p>
+        <button class="treat-book" data-treatment="Microneedling">Book this <span class="arrow">&rarr;</span></button>
+      </article>
+      <article class="treat" data-cat="skin">
+        <p class="treat-tag">Skin</p>
+        <h3>Facials</h3>
+        <p>Facial appointments for skin that needs a reset. Choose your focus when you book.</p>
+        <p class="treat-price">Confirm price on booking</p>
+        <button class="treat-book" data-treatment="Facials">Book this <span class="arrow">&rarr;</span></button>
+      </article>
+      <article class="treat" data-cat="skin">
+        <p class="treat-tag">Skin</p>
+        <h3>Chemical Peels</h3>
+        <p>Peel appointments that start with a skin consultation, so the plan fits you.</p>
+        <p class="treat-price">Confirm price on booking</p>
+        <button class="treat-book" data-treatment="Chemical Peels">Book this <span class="arrow">&rarr;</span></button>
+      </article>
+      <article class="treat" data-cat="laser">
+        <p class="treat-tag">Laser</p>
+        <h3>Laser Hair Removal</h3>
+        <p>Laser hair removal for face and body areas. A consultation confirms the areas and the plan.</p>
+        <p class="treat-price">Confirm price on booking</p>
+        <button class="treat-book" data-treatment="Laser Hair Removal">Book this <span class="arrow">&rarr;</span></button>
+      </article>
+      <article class="treat treat-wide">
+        <p class="treat-tag">Not sure yet?</p>
+        <h3>Start with a consultation</h3>
+        <p>If you do not know which tile fits, book a consultation and talk it through with Nurse Sharda first. No treatment decision needed on the day.</p>
+        <p class="treat-price">Confirm price on booking</p>
+        <button class="treat-book" data-treatment="Consultation (not sure which treatment yet)">Book a consultation <span class="arrow">&rarr;</span></button>
+      </article>
+    </div>
+
+    <!-- Method -->
+    <section class="tile tile-method reveal" id="visit" aria-label="How a visit works">
+      <p class="eyebrow">How a visit works</p>
+      <h2>Three steps, no detours.</h2>
+      <ol class="steps">
+        <li>
+          <span class="num">01</span>
+          <div><strong>Say hello</strong><p>Pick a treatment on the board and send a booking enquiry from the form below. It goes straight to the clinic by email.</p></div>
+        </li>
+        <li>
+          <span class="num">02</span>
+          <div><strong>Consultation</strong><p>Talk through what you want with Nurse Sharda, and confirm your price before anything is booked in.</p></div>
+        </li>
+        <li>
+          <span class="num">03</span>
+          <div><strong>Your appointment</strong><p>Come in at your confirmed time at 121 King Street West, Toronto.</p></div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- FAQ -->
+    <section class="tile tile-faq reveal" id="faq" aria-label="Questions">
+      <p class="eyebrow">Questions</p>
+      <h2>Before you book</h2>
+      <div class="faq-list">
+        <div class="faq-item open">
+          <button class="faq-q" aria-expanded="true">How do I book an appointment? <span class="plus">+</span></button>
+          <div class="faq-a"><div class="faq-a-inner"><p>Pick a treatment on the board, choose consultation or appointment in the form below, and send it. Your enquiry goes to the clinic by email and they reply to confirm your time.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">How much does a treatment cost? <span class="plus">+</span></button>
+          <div class="faq-a"><div class="faq-a-inner"><p>Prices are confirmed when you book. Ask in your booking message and the clinic will confirm your price by email before your visit.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Do I need a consultation first? <span class="plus">+</span></button>
+          <div class="faq-a"><div class="faq-a-inner"><p>Yes. New treatments start with a consultation, so the plan is shaped around you and nothing is decided in a rush.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Where is the clinic? <span class="plus">+</span></button>
+          <div class="faq-a"><div class="faq-a-inner"><p>121 King Street West, Toronto, Ontario. Email bebeautiful@beautytox.ca or send a DM to @beautytox.med on Instagram.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">What should I bring to my first visit? <span class="plus">+</span></button>
+          <div class="faq-a"><div class="faq-a-inner"><p>Your questions, and a note of anything you already use on your skin. That is enough to start the conversation.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Booking -->
+    <section class="tile tile-book reveal" id="book" aria-label="Book an enquiry">
+      <p class="eyebrow">Book from this page</p>
+      <h2>Send your enquiry.</h2>
+      <p class="lede">Fill in the form and your email app opens with everything ready to send to the clinic. Your booking reference appears on screen so you can quote it in any follow up.</p>
+      <form class="book-form" id="bookForm" novalidate>
+        <div class="field">
+          <label for="fTreatment">Treatment</label>
+          <select id="fTreatment" name="treatment" required>
+            <option value="" selected>Choose a treatment</option>
+            <option>Wrinkle Relaxers (Botox / Dysport)</option>
+            <option>Dermal Fillers</option>
+            <option>Lip Filler</option>
+            <option>Microneedling</option>
+            <option>Facials</option>
+            <option>Chemical Peels</option>
+            <option>Laser Hair Removal</option>
+            <option>Consultation (not sure which treatment yet)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="fType">Appointment type</label>
+          <select id="fType" name="type" required>
+            <option value="" selected>Choose a type</option>
+            <option>Consultation</option>
+            <option>New treatment appointment</option>
+            <option>Follow-up appointment</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="fDate">Preferred date</label>
+          <input type="date" id="fDate" name="date" required>
+        </div>
+        <div class="field">
+          <label for="fTime">Preferred time</label>
+          <select id="fTime" name="time" required>
+            <option value="" selected>Choose a time</option>
+            <option>10:00 AM</option>
+            <option>11:00 AM</option>
+            <option>12:00 PM</option>
+            <option>1:00 PM</option>
+            <option>2:00 PM</option>
+            <option>3:00 PM</option>
+            <option>4:00 PM</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="fName">Your name</label>
+          <input type="text" id="fName" name="name" placeholder="Full name" required autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="fPhone">Phone</label>
+          <input type="tel" id="fPhone" name="phone" placeholder="Your phone number" required autocomplete="tel">
+        </div>
+        <div class="field full">
+          <label for="fEmail">Email</label>
+          <input type="email" id="fEmail" name="email" placeholder="you@example.com" required autocomplete="email">
+        </div>
+        <p class="book-note">This is an enquiry, not a confirmed booking. The clinic replies by email to confirm your time. Times above are your preferred time, not a live calendar.</p>
+        <div class="field full">
+          <button class="btn btn-rose" type="submit" style="width:100%">Send booking enquiry</button>
+        </div>
+        <div class="book-confirm" id="bookConfirm" role="status">
+          <strong>Your enquiry is ready to send.</strong>
+          <span>Your booking reference:</span>
+          <span class="ref" id="bookRef">BTX-000000-0000</span>
+          <p>Your email app should open now with the enquiry addressed to the clinic. If it does not open, copy your reference and email bebeautiful@beautytox.ca directly. Quote the reference in any follow up.</p>
+          <a class="btn btn-light" id="bookMailto" href="#">Open the email again</a>
+        </div>
+      </form>
+    </section>
+
+    <!-- Visit -->
+    <section class="tile tile-visit reveal" id="find" aria-label="Find the clinic">
+      <p class="eyebrow">Find us</p>
+      <h2>King Street West, Toronto.</h2>
+      <div class="visit-rows">
+        <div class="visit-row"><span class="k">Address</span><span>121 King Street West, Toronto, Ontario, Canada</span></div>
+        <div class="visit-row"><span class="k">Email</span><span><a href="mailto:bebeautiful@beautytox.ca">bebeautiful@beautytox.ca</a></span></div>
+        <div class="visit-row"><span class="k">Phone</span><span><a href="tel:+14163478884">416-347-8884</a></span></div>
+        <div class="visit-row"><span class="k">Instagram</span><span><a href="https://www.instagram.com/beautytox.med" target="_blank" rel="noopener">@beautytox.med</a></span></div>
+        <div class="visit-row"><span class="k">Hours</span><span>Confirmed when you book</span></div>
+      </div>
+      <p class="visit-note">Opening hours are confirmed with the clinic when you book, so this page never shows hours we have not verified.</p>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <div class="foot-inner">
+    <span>Beautytox Medical Aesthetics, 121 King Street West, Toronto</span>
+    <span><a href="mailto:bebeautiful@beautytox.ca">bebeautiful@beautytox.ca</a> &middot; <a href="https://www.instagram.com/beautytox.med" target="_blank" rel="noopener">@beautytox.med</a></span>
+    <span>Sample website built by Villesage</span>
+  </div>
+</footer>
+
+<a class="float-contact" href="mailto:bebeautiful@beautytox.ca?subject=Booking%20enquiry%20-%20Beautytox" aria-label="Email the clinic">
+  <svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M4 7l8 6 8-6"/></svg>
+  <span>Email the clinic</span>
+</a>
+
+<script>
+(function(){
+  "use strict";
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* Mobile nav */
+  var navToggle = document.getElementById("navToggle");
+  var navLinks = document.getElementById("navLinks");
+  navToggle.addEventListener("click", function(){
+    var open = navLinks.classList.toggle("open");
+    navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  navLinks.querySelectorAll("a").forEach(function(a){
+    a.addEventListener("click", function(){ navLinks.classList.remove("open"); });
+  });
+
+  /* Marquee: duplicate the track content so the loop is seamless */
+  var track = document.getElementById("marqueeTrack");
+  track.innerHTML += track.innerHTML;
+
+  /* Photo crossfade cycle: continuous looping motion, runs on load */
+  var photos = Array.prototype.slice.call(document.querySelectorAll("[data-ph]"));
+  var dots = Array.prototype.slice.call(document.querySelectorAll(".photo-dots i"));
+  var current = 0, timer = null;
+  function showPhoto(i){
+    photos.forEach(function(p, idx){ p.classList.toggle("on", idx === i); });
+    dots.forEach(function(d, idx){ d.classList.toggle("on", idx === i); });
+    current = i;
+  }
+  if (!reduceMotion && photos.length > 1){
+    timer = setInterval(function(){ showPhoto((current + 1) % photos.length); }, 5000);
+  }
+
+  /* Treatment filter tabs */
+  var filterBtns = Array.prototype.slice.call(document.querySelectorAll(".filter-btn"));
+  var treats = Array.prototype.slice.call(document.querySelectorAll(".treat"));
+  filterBtns.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      filterBtns.forEach(function(b){ b.setAttribute("aria-pressed", "false"); });
+      btn.setAttribute("aria-pressed", "true");
+      var f = btn.getAttribute("data-filter");
+      treats.forEach(function(t){
+        var show = (f === "all") || (t.getAttribute("data-cat") === f) || t.classList.contains("treat-wide");
+        t.classList.toggle("hide", !show);
+      });
+    });
+  });
+
+  /* Book this buttons preselect the treatment and scroll to the form */
+  document.querySelectorAll(".treat-book").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var sel = document.getElementById("fTreatment");
+      sel.value = btn.getAttribute("data-treatment");
+      document.getElementById("book").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+      sel.focus({ preventScroll: true });
+    });
+  });
+
+  /* FAQ accordion, one open at a time */
+  document.querySelectorAll(".faq-item").forEach(function(item){
+    var q = item.querySelector(".faq-q");
+    q.addEventListener("click", function(){
+      var isOpen = item.classList.contains("open");
+      document.querySelectorAll(".faq-item").forEach(function(i){
+        i.classList.remove("open");
+        i.querySelector(".faq-q").setAttribute("aria-expanded", "false");
+      });
+      if (!isOpen){
+        item.classList.add("open");
+        q.setAttribute("aria-expanded", "true");
+      }
+    });
+  });
+
+  /* Count-up stats when they enter view */
+  var counters = document.querySelectorAll(".count");
+  function runCounter(el){
+    var target = parseInt(el.getAttribute("data-count"), 10);
+    if (reduceMotion){ el.textContent = target; return; }
+    var start = null, dur = 1100;
+    function step(ts){
+      if (!start) start = ts;
+      var p = Math.min((ts - start) / dur, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(target * eased);
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  var counterObs = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting){ runCounter(e.target); counterObs.unobserve(e.target); }
+    });
+  }, { threshold: 0.4 });
+  counters.forEach(function(c){ counterObs.observe(c); });
+
+  /* Booking form: reference + mailto compose */
+  var form = document.getElementById("bookForm");
+  var dateInput = document.getElementById("fDate");
+  var today = new Date();
+  var iso = today.getFullYear() + "-" + String(today.getMonth() + 1).padStart(2, "0") + "-" + String(today.getDate()).padStart(2, "0");
+  dateInput.min = iso;
+  form.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    if (!form.checkValidity()){ form.reportValidity(); return; }
+    var d = new Date(dateInput.value + "T12:00:00");
+    var yymmdd = String(d.getFullYear()).slice(2) + String(d.getMonth() + 1).padStart(2, "0") + String(d.getDate()).padStart(2, "0");
+    var rand = Math.floor(1000 + Math.random() * 9000);
+    var ref = "BTX-" + yymmdd + "-" + rand;
+    var treatment = document.getElementById("fTreatment").value;
+    var type = document.getElementById("fType").value;
+    var time = document.getElementById("fTime").value;
+    var name = document.getElementById("fName").value.trim();
+    var phone = document.getElementById("fPhone").value.trim();
+    var email = document.getElementById("fEmail").value.trim();
+    var subject = "Booking enquiry " + ref + " - " + treatment;
+    var body = "Hello Beautytox team,\n\nI would like to enquire about booking:\n\n" +
+      "Booking reference: " + ref + "\n" +
+      "Treatment: " + treatment + "\n" +
+      "Appointment type: " + type + "\n" +
+      "Preferred date: " + dateInput.value + "\n" +
+      "Preferred time: " + time + "\n\n" +
+      "Name: " + name + "\n" +
+      "Phone: " + phone + "\n" +
+      "Email: " + email + "\n\n" +
+      "Please reply to confirm the price and time. Thank you.";
+    var mailto = "mailto:bebeautiful@beautytox.ca?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+    document.getElementById("bookRef").textContent = ref;
+    document.getElementById("bookMailto").setAttribute("href", mailto);
+    document.getElementById("bookConfirm").classList.add("show");
+    document.getElementById("bookConfirm").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "nearest" });
+    window.location.href = mailto;
+  });
+
+  /* GSAP entrance + scroll reveals. Initial states set here in JS only,
+     so the page is fully readable if the CDN fails. */
+  function initMotion(){
+    if (reduceMotion || typeof gsap === "undefined") return;
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.from(".tile-brand", { y: 24, opacity: 0, duration: 0.7, ease: "power3.out" });
+    gsap.from(".tile-photo", { y: 24, opacity: 0, duration: 0.7, delay: 0.1, ease: "power3.out" });
+    document.querySelectorAll(".reveal").forEach(function(el){
+      if (el.classList.contains("tile-brand") || el.classList.contains("tile-photo")) return;
+      gsap.from(el, {
+        y: 24, opacity: 0, duration: 0.7, ease: "power3.out",
+        scrollTrigger: { trigger: el, start: "top 88%", once: true }
+      });
+    });
+  }
+  if (document.readyState === "loading"){
+    document.addEventListener("DOMContentLoaded", initMotion);
+  } else { initMotion(); }
+})();
+</script>
+</body>
+</html>
